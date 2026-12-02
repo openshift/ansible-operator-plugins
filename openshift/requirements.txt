@@ -4,7 +4,7 @@
 #
 #    pip-compile --no-index --output-file=/requirements.txt --strip-extras /requirements.in
 #
-ansible-core==2.18.19
+ansible-core==2.20.12
     # via -r /requirements.in
 ansible-runner==2.4.3
     # via -r /requirements.in
