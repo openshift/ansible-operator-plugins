@@ -4,13 +4,15 @@
 #
 #    pip-compile --allow-unsafe --output-file=./requirements-build.txt --strip-extras ./requirements-build.in
 #
+calver==2025.10.20
+    # via -r requirements-build.in
 #cffi==2.1.1
     # via -r requirements-build.in
 changelog-chug==0.0.3
     # via -r requirements-build.in
-cython==3.3.1
+cython==3.3.2
     # via -r requirements-build.in
-docutils==0.23
+docutils==0.23.1
     # via
     #   -r requirements-build.in
     #   changelog-chug
@@ -27,13 +29,12 @@ hatchling==1.33.0
     #   hatch-vcs
 #maturin==1.16.0
     # via -r requirements-build.in
-packaging==26.3
+packaging==26.4
     # via
     #   -r requirements-build.in
     #   hatchling
     #   setuptools-scm
     #   vcs-versioning
-    #   wheel
 pathspec==1.1.1
     # via
     #   -r requirements-build.in
@@ -44,6 +45,8 @@ pluggy==1.7.0
     # via
     #   -r requirements-build.in
     #   hatchling
+poetry-core==2.5.0
+    # via -r requirements-build.in
 #pycparser==3.12
     # via
     #   -r requirements-build.in
@@ -52,17 +55,17 @@ semantic-version==2.10.0
     # via
     #   -r requirements-build.in
     #   setuptools-rust
-semver==3.1.2
+semver==3.2.0
     # via
     #   -r requirements-build.in
     #   changelog-chug
-setuptools-rust==1.13.0
+setuptools-rust==1.14.0
     # via -r requirements-build.in
 setuptools-scm==10.3.4
     # via
     #   -r requirements-build.in
     #   hatch-vcs
-tomlkit==0.15.2
+tomlkit==0.15.3
     # via
     #   -r requirements-build.in
     #   hatchling
@@ -74,7 +77,7 @@ vcs-versioning==2.6.0
     # via
     #   -r requirements-build.in
     #   setuptools-scm
-wheel==0.48.0
+wheel==0.45.1
     # via -r requirements-build.in
 
 # The following packages are considered to be unsafe in a requirements file:

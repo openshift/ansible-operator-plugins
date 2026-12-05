@@ -4,7 +4,7 @@
 #
 #    pip-compile --output-file=./requirements.txt --strip-extras ./requirements.in
 #
-ansible-core==2.18.20
+ansible-core==2.20.12
     # via -r requirements.in
 ansible-runner==2.4.3
     # via -r requirements.in
@@ -17,24 +17,24 @@ certifi==2026.10.23
     # via
     #   -r requirements.in
     #   cryptography
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via
     #   -r requirements.in
     #   requests
-#cryptography==50.0.2
+#cryptography==51.0.1
     # via
     #   -r requirements.in
     #   ansible-core
     #   google-auth
-durationpy==0.11
+durationpy==0.12
     # via
     #   -r requirements.in
     #   kubernetes
-google-auth==2.62.2
+google-auth==2.63.3
     # via
     #   -r requirements.in
     #   kubernetes
-idna==3.20
+idna==3.21
     # via
     #   -r requirements.in
     #   requests
@@ -57,7 +57,7 @@ oauthlib==4.0.1
     #   -r requirements.in
     #   kubernetes
     #   requests-oauthlib
-packaging==26.3
+packaging==26.4
     # via
     #   -r requirements.in
     #   ansible-core
@@ -90,7 +90,7 @@ python-dateutil==4.0.0
     # via
     #   -r requirements.in
     #   kubernetes
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   -r requirements.in
     #   ansible-core
@@ -108,7 +108,7 @@ requests-oauthlib==2.0.0
     #   kubernetes
 requests-unixsocket==0.4.1
     # via -r requirements.in
-resolvelib==1.0.1
+resolvelib==1.2.1
     # via
     #   -r requirements.in
     #   ansible-core
