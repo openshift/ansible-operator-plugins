@@ -1057,7 +1057,29 @@ def stage4_build_phases(
                 if m:
                     candidate_iso_pins[_norm(m.group(1))] = m.group(2)
 
-    # Step 2: verify compatibility with pre-build; discard conflicting pins
+    # Step 2: verify compatibility with pre-build; discard conflicting pins.
+    # A single pre-build package whose collected build deps do not compile
+    # (ansible-runner's setuptools<=70 against newer setuptools constraints)
+    # must not fail every probe. Test pins against the PEP 517 requires that
+    # the fallback will actually emit, which is what cachi2 prefetches.
+    probe_base = pre_build_base_specs
+    if len(pre_build_pkgs) == 1 and candidate_iso_pins:
+        base_in = tmp / "iso_base.in"
+        base_out = tmp / "iso_base.txt"
+        base_in.write_text("\n".join(pre_build_base_specs) + "\n")
+        base_ok, _ = _pip_compile(base_in, base_out, ["--allow-unsafe"])
+        if not base_ok:
+            pkg = pre_build_pkgs[0]
+            pkg_ver = _pkg_version_from_requirements(out_dir, pkg)
+            pep517_base = _pep517_isolation_requires(pkg, pkg_ver or "")
+            if pep517_base:
+                print(
+                    f"  Pre-build collected specs for '{pkg}' do not compile;"
+                    " probing isolation pins against its PEP 517"
+                    " [build-system].requires."
+                )
+                probe_base = pep517_base
+
     auto_iso_pins: dict[str, str] = {}
     if candidate_iso_pins and pre_build_pkgs:
         print(
@@ -1068,13 +1090,13 @@ def stage4_build_phases(
             test_in  = tmp / f"iso_{norm}.in"
             test_out = tmp / f"iso_{norm}.txt"
             test_in.write_text(
-                "\n".join(pre_build_base_specs + [f"{norm}=={ver}"]) + "\n"
+                "\n".join(probe_base + [f"{norm}=={ver}"]) + "\n"
             )
             ok, _ = _pip_compile(test_in, test_out, ["--allow-unsafe"])
             if ok:
                 auto_iso_pins[norm] = ver
                 print(f"    ✓ build-isolation pin: {norm}=={ver}")
-            # If not ok: conflicts with pre-build constraints — skip
+            # If not ok: conflicts with the probe base — skip
 
     pre_build_pin_norms: dict[str, str] = {**auto_iso_pins}
 
@@ -1178,8 +1200,33 @@ def stage4_build_phases(
                         pkg, pkg_ver or "", conflict_dep or ""
                     )
                 )
+                # Accepted isolation pins (for example wheel==0.45.1) were
+                # stripped from later phases. The pre-build fallback must
+                # still prefetch them; a build1 fallback must not freeze
+                # them at the old exact version.
+                iso_extras: list[str] = []
+                if phase_key == "pre_build" and pre_build_pin_norms:
+                    covered = {
+                        _norm(m.group(1))
+                        for s in pep517
+                        if (m := re.match(
+                            r"^([A-Za-z0-9][A-Za-z0-9._-]*)==", s.strip()
+                        ))
+                    }
+                    iso_extras = [
+                        f"{norm}=={ver}"
+                        for norm, ver in sorted(pre_build_pin_norms.items())
+                        if norm not in covered
+                    ]
+                    if iso_extras:
+                        print(
+                            "  Adding accepted isolation pins to the"
+                            f" pre-build PEP 517 fallback: {iso_extras}"
+                        )
                 candidates: list[list[str]] = []
-                if pep517:
+                if pep517 and iso_extras:
+                    candidates.append(pep517 + iso_extras)
+                if pep517 and pep517 not in candidates:
                     candidates.append(pep517)
                 if single and [single] not in candidates:
                     candidates.append([single])
