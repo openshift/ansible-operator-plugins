@@ -13,23 +13,23 @@ certifi==2026.10.23
     # via
     #   -r requirements.in
     #   cryptography
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via
     #   -r requirements.in
     #   requests
-#cryptography==50.0.2
+#cryptography==51.0.1
     # via
     #   -r requirements.in
     #   google-auth
-durationpy==0.11
+durationpy==0.12
     # via
     #   -r requirements.in
     #   kubernetes
-google-auth==2.62.2
+google-auth==2.63.3
     # via
     #   -r requirements.in
     #   kubernetes
-idna==3.20
+idna==3.21
     # via
     #   -r requirements.in
     #   requests
@@ -50,7 +50,7 @@ oauthlib==4.0.1
     #   -r requirements.in
     #   kubernetes
     #   requests-oauthlib
-packaging==26.3
+packaging==26.4
     # via -r requirements.in
 pexpect==4.9.0
     # via -r requirements.in
@@ -76,7 +76,7 @@ python-dateutil==4.0.0
     # via
     #   -r requirements.in
     #   kubernetes
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   -r requirements.in
     #   kubernetes
@@ -89,7 +89,7 @@ requests-oauthlib==2.0.0
     # via
     #   -r requirements.in
     #   kubernetes
-resolvelib==1.0.1
+resolvelib==1.2.1
     # via -r requirements.in
 six==1.17.0
     # via
@@ -111,6 +111,6 @@ websocket-client==1.9.2
 
 # The following packages are considered to be unsafe in a requirements file:
 # pip
-ansible-core==2.18.20
+ansible-core==2.20.12
 ansible-runner==2.4.3
 requests-unixsocket==0.4.1
