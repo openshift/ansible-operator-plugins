@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "6ce03a94bc31d0ee3991c0ae9ae057ab113af15437a74dfbd97a42018747d6d0"
+            "sha256": "9db0e9e1662279567bf509460cc4c8f7434cf751aec33ddd0b425450cbd55b87"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -18,12 +18,12 @@
     "default": {
         "ansible-core": {
             "hashes": [
-                "sha256:00f53c10d97ce001f6e49857820901b3e8d2f234cb9f5fd9fdf8092c14109fa0",
-                "sha256:1b92051152c24a5bdee92ee88fccf848ba056d835b58640508328f877f0957db"
+                "sha256:10689282a47d85ba5c304a4518e3afce645d318e2c5ef900253a5ad05cf07d58",
+                "sha256:49954cde5a65aea3066dbad29c579288644d9117c075a5d027790d963a820541"
             ],
             "index": "pypi",
-            "markers": "python_version >= '3.11'",
-            "version": "==2.18.19"
+            "markers": "python_version >= '3.12'",
+            "version": "==2.20.12"
         },
         "ansible-runner": {
             "hashes": [
