@@ -354,7 +354,11 @@ Stage 4 solves this automatically with a four-step process:
 2. **Probe** each candidate by adding it to the pre-build constraint set and
    running pip-compile.  Pins that conflict with the pre-build's existing
    constraints (e.g. `setuptools==82.0.0` would fail against ansible-runner's
-   `setuptools<=70`) are discarded.  Compatible pins are confirmed.
+   `setuptools<=70`) are discarded.  Compatible pins are confirmed.  When
+   pre-build is a single package whose collected build deps do not compile,
+   the probe uses that package's `[build-system].requires` instead of the
+   unsatisfiable collected set, and the fallback that writes the pre-build
+   file includes the accepted pins.
 3. **Inject** confirmed pins into the pre-build `.in` file — pip-compile
    resolves them naturally there, ensuring cachi2 pre-fetches those exact
    versions for build isolation.
