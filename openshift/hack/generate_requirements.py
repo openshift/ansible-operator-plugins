@@ -557,6 +557,17 @@ def _upper_bound_from_pyproject(pkg: str, version: str, dep_norm: str) -> str | 
     )
 
 
+def _compact_requirement(spec: str) -> str:
+    """Collapse ``name == version`` so exact-pin detection sees ``name==version``."""
+    match = re.match(
+        r"^([A-Za-z0-9][A-Za-z0-9._-]*)\s*==\s*(\S+)\s*$",
+        spec.strip(),
+    )
+    if match:
+        return f"{match.group(1)}=={match.group(2)}"
+    return spec.strip()
+
+
 def _pep517_isolation_requires(pkg: str, version: str) -> list[str]:
     """
     Return ``[build-system].requires`` from *pkg*'s sdist — the exact set
@@ -565,7 +576,7 @@ def _pep517_isolation_requires(pkg: str, version: str) -> list[str]:
     if not version:
         return []
     return [
-        s.strip()
+        _compact_requirement(s)
         for s in _pyproject_build_system_requires(pkg, version)
         if s.strip()
     ]
@@ -916,7 +927,20 @@ def stage3_collect_build_deps(
         )
 
         if r.returncode != 0 or not single_out.exists():
-            print("SKIPPED (pip_find_builddeps failed)")
+            # pip download can fail while building a transitive sdist (for
+            # example cryptography via maturin on a too-old rustc). The
+            # package's own PEP 517 requires are still what Hermeto must
+            # prefetch, including exact pins such as wheel==0.45.1.
+            name, _, version = pkg_line.partition("==")
+            pep517 = _pep517_isolation_requires(name, version)
+            if pep517:
+                pkg_constraints[norm_name] = pep517
+                print(
+                    "pip_find_builddeps failed;"
+                    f" using {len(pep517)} PEP 517 build-system requires"
+                )
+            else:
+                print("SKIPPED (pip_find_builddeps failed)")
             if r.stderr.strip():
                 # Print first 200 chars so failures are diagnosable without flooding output
                 print(f"    {r.stderr.strip()[:200]}", file=sys.stderr)
