@@ -150,7 +150,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			WatchDependentResources:     true,
 			WatchClusterScopedResources: false,
 			SnakeCaseParameters:         true,
-			MarkUnsafe:                  false,
+			MarkUnsafe:                  true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -174,6 +174,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			WatchDependentResources:     true,
 			SnakeCaseParameters:         false,
 			WatchClusterScopedResources: false,
+			MarkUnsafe:                  true,
 			Finalizer: &Finalizer{
 				Name: "app.example.com/finalizer",
 				Role: validTemplate.ValidRole,
@@ -191,6 +192,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			ManageStatus:                true,
 			WatchDependentResources:     true,
 			WatchClusterScopedResources: true,
+			MarkUnsafe:                  true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -201,6 +203,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			Playbook:        validTemplate.ValidPlaybook,
 			ReconcilePeriod: zeroSeconds,
 			ManageStatus:    true,
+			MarkUnsafe:      true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -210,6 +213,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			},
 			Playbook:     validTemplate.ValidPlaybook,
 			ManageStatus: true,
+			MarkUnsafe:   true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -219,6 +223,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			},
 			Playbook:     validTemplate.ValidPlaybook,
 			ManageStatus: false,
+			MarkUnsafe:   true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -228,6 +233,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			},
 			Playbook:     validTemplate.ValidPlaybook,
 			ManageStatus: true,
+			MarkUnsafe:   true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -237,6 +243,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			},
 			Role:         validTemplate.ValidRole,
 			ManageStatus: true,
+			MarkUnsafe:   true,
 			Finalizer: &Finalizer{
 				Name:     "app.example.com/finalizer",
 				Playbook: validTemplate.ValidPlaybook,
@@ -251,6 +258,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			},
 			Role:         validTemplate.ValidRole,
 			ManageStatus: true,
+			MarkUnsafe:   true,
 			Finalizer: &Finalizer{
 				Name: "app.example.com/finalizer",
 				Vars: map[string]interface{}{"sentinel": "finalizer_running"},
@@ -265,6 +273,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			Role:                    validTemplate.ValidRole,
 			ManageStatus:            true,
 			MaxConcurrentReconciles: 1,
+			MarkUnsafe:              true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -275,6 +284,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			Role:                    validTemplate.ValidRole,
 			ManageStatus:            true,
 			MaxConcurrentReconciles: 1,
+			MarkUnsafe:              true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -285,6 +295,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			Role:                    validTemplate.ValidRole,
 			ManageStatus:            true,
 			MaxConcurrentReconciles: 4,
+			MarkUnsafe:              true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -295,6 +306,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			Role:             validTemplate.ValidRole,
 			ManageStatus:     true,
 			AnsibleVerbosity: 2,
+			MarkUnsafe:       true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -305,6 +317,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			Role:             validTemplate.ValidRole,
 			ManageStatus:     true,
 			AnsibleVerbosity: 2,
+			MarkUnsafe:       true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -315,6 +328,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			Role:             validTemplate.ValidRole,
 			ManageStatus:     true,
 			AnsibleVerbosity: 4,
+			MarkUnsafe:       true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -324,6 +338,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			},
 			Role:         validTemplate.ValidRole,
 			ManageStatus: true,
+			MarkUnsafe:   true,
 			Vars:         map[string]interface{}{"sentinel": "reconciling"},
 		},
 		Watch{
@@ -334,6 +349,7 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 			},
 			Role:         filepath.Join(cwd, "testdata", "ansible_collections", "nameSpace", "collection", "roles", "someRole"),
 			ManageStatus: true,
+			MarkUnsafe:   true,
 		},
 		Watch{
 			GroupVersionKind: schema.GroupVersionKind{
@@ -341,7 +357,8 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 				Group:   "app.example.com",
 				Kind:    "AnsibleBlacklistTest",
 			},
-			Role: validTemplate.ValidRole,
+			Role:       validTemplate.ValidRole,
+			MarkUnsafe: true,
 			Blacklist: []schema.GroupVersionKind{
 				{
 					Version: "v1alpha1.1",
@@ -367,7 +384,8 @@ func TestLoad(t *testing.T) { //nolint:gocyclo
 				Group:   "app.example.com",
 				Kind:    "AnsibleSelectorTest",
 			},
-			Role: validTemplate.ValidRole,
+			Role:       validTemplate.ValidRole,
+			MarkUnsafe: true,
 			Selector: metav1.LabelSelector{
 				MatchLabels: map[string]string{
 					"matchLabel_1": "matchLabel_1",
