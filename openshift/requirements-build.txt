@@ -8,9 +8,9 @@ calver==2025.10.20
     # via -r requirements-build.in
 changelog-chug==0.0.3
     # via -r requirements-build.in
-cython==3.3.1
+cython==3.3.2
     # via -r requirements-build.in
-docutils==0.23
+docutils==0.23.1
     # via
     #   -r requirements-build.in
     #   changelog-chug
@@ -25,7 +25,7 @@ hatchling==1.33.0
     #   -r requirements-build.in
     #   hatch-fancy-pypi-readme
     #   hatch-vcs
-packaging==26.3
+packaging==26.4
     # via
     #   -r requirements-build.in
     #   hatchling
@@ -44,13 +44,13 @@ pluggy==1.7.0
     #   hatchling
 poetry-core==2.5.0
     # via -r requirements-build.in
-semver==3.1.2
+semver==3.2.1
     # via
     #   -r requirements-build.in
     #   changelog-chug
 setuptools-scm==10.3.4
     # via hatch-vcs
-tomlkit==0.15.2
+tomlkit==0.15.3
     # via
     #   -r requirements-build.in
     #   hatchling
@@ -66,7 +66,7 @@ wheel==0.48.0
     # via -r requirements-build.in
 
 # The following packages are considered to be unsafe in a requirements file:
-setuptools==84.0.0
+setuptools==84.2.1
     # via
     #   -r requirements-build.in
     #   pbr

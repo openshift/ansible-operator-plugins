@@ -10,7 +10,7 @@ hatchling==1.33.0
     # via
     #   -r requirements-build1.in
     #   hatch-vcs
-packaging==26.3
+packaging==26.4
     # via
     #   -r requirements-build1.in
     #   hatchling
@@ -28,7 +28,7 @@ setuptools-scm==10.3.4
     # via
     #   -r requirements-build1.in
     #   hatch-vcs
-tomlkit==0.15.2
+tomlkit==0.15.3
     # via
     #   -r requirements-build1.in
     #   hatchling
