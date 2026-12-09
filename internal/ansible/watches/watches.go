@@ -78,7 +78,7 @@ var (
 	watchClusterScopedResourcesDefault = false
 	snakeCaseParametersDefault         = true
 	watchAnnotationsChangesDefault     = false
-	markUnsafeDefault                  = false
+	markUnsafeDefault                  = true
 	selectorDefault                    = metav1.LabelSelector{}
 
 	// these are overridden by cmdline flags
