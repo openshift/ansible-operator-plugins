@@ -12,6 +12,12 @@
   markUnsafe: True
 - version: v1alpha1
   group: app.example.com
+  kind: WithUnsafeOptOut
+  playbook: {{ .ValidPlaybook }}
+  reconcilePeriod: 2s
+  markUnsafe: False
+- version: v1alpha1
+  group: app.example.com
   kind: Playbook
   playbook: {{ .ValidPlaybook }}
   finalizer:
