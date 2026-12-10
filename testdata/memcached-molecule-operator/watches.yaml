@@ -11,17 +11,21 @@
     - group: ""
       version: v1
       kind: ConfigMap
+  markUnsafe: true
 - version: v1alpha1
   group: cache.example.com
   kind: Foo
   playbook: playbooks/foo.yml
+  markUnsafe: true
 - version: v1alpha1
   group: cache.example.com
   kind: Memfin
   playbook: playbooks/memfin.yml
+  markUnsafe: true
 - version: v1
   group: ""
   kind: Secret
   role: secret
   manageStatus: false
+  markUnsafe: true
 # +kubebuilder:scaffold:watch
