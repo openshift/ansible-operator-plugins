@@ -112,4 +112,5 @@ const watchFragment = `- version: {{ .Resource.Version }}
   {{- else }}
   # FIXME: Specify the role or playbook for this resource.
   {{- end }}
+  markUnsafe: true
 `
